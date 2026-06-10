@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Product;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -25,6 +26,9 @@ class ProductController extends Controller
             'description' => 'nullable|string',
         ]);
 
-        // 
+        // Product::create($request->only('name', 'price', 'description'));
+        Product::create($request->all());
+        return redirect()->route('products.index')->with('message', 'Product created successfully.');
+        
     }
 }
