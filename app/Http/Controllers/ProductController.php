@@ -25,6 +25,6 @@ class ProductController extends Controller
             'description' => 'nullable|string',
         ]);
 
-        // dd($request);
+        // 
     }
 }

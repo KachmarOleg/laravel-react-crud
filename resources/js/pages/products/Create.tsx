@@ -1,8 +1,10 @@
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Head, Link, useForm } from '@inertiajs/react';
+import { Terminal, CircleAlert } from 'lucide-react';
 
 export default function Index() {
     const {data, setData, post, processing, errors} = useForm({
@@ -22,6 +24,19 @@ export default function Index() {
             <Head title="Create a New Product" />
             <div className="w-8/12 p-4">
                 <form action="" className="space-y-4" onSubmit={handleSubmit}>
+                    {/* Display error */}
+
+                    {Object.keys(errors).length > 0 && (
+                        <Alert>
+                            <CircleAlert className="h-4 w-4" />
+                            <AlertTitle>Heads up!</AlertTitle>
+                            <AlertDescription>
+                                {Object.entries(errors).map(([key, message]) => (
+                                    <li key={key}>{message as string}</li>
+                                ))}
+                            </AlertDescription>
+                        </Alert>
+                    )}
                     <div>
                         <Label htmlFor="product-name" className="mb-2 block">
                             Name
