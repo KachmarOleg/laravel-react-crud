@@ -1,7 +1,7 @@
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { type BreadcrumbItem } from '@/types';
-import { Head, Link, usePage } from '@inertiajs/react';
+import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import { Megaphone } from 'lucide-react';
 import {
     Table,
@@ -36,6 +36,14 @@ interface PageProps {
 
 export default function Index() {
     const { products, flash } = usePage().props as PageProps;
+
+    const {processing, delete: destroy} = useForm();
+
+    const handleDelete = (id: number, name: string) => {
+        if(confirm(`Are you sure you want to delete ${name}?`)) {
+            destroy(`/products/${id}`);
+        }
+    }
     return (
         <>
             <Head title="Products" />
@@ -75,7 +83,14 @@ export default function Index() {
                                     <TableCell>${product.price}</TableCell>
                                     <TableCell>{product.description}</TableCell>
                                     <TableCell className="text-center">
-                                        Delete
+                                        <Link href={`/products/${product.id}/edit`} className="mr-2">
+                                            <Button variant="outline" size="sm">
+                                                Edit
+                                            </Button>
+                                        </Link>
+                                        <Button disabled={processing} onClick={() => handleDelete(product.id, product.name)} variant="outline" size="sm" className="bg-red-500 text-white hover:bg-red-600">
+                                            Delete
+                                        </Button>
                                     </TableCell>
                                 </TableRow>
                             ))}
